@@ -1,9 +1,12 @@
 import { Routes, Route, Navigate } from 'react-router-dom';
 import PublicRoute from './routes/PublicRoute';
 import ProtectedRoute from './routes/ProtectedRoute';
+import DashboardLayout from './layouts/DashboardLayout';
 import Login from './pages/Login';
 import Register from './pages/Register';
 import Dashboard from './pages/Dashboard';
+import Applications from './pages/Applications';
+import AddApplication from './pages/AddApplication';
 
 export default function App() {
   return (
@@ -14,9 +17,13 @@ export default function App() {
         <Route path="/register" element={<Register />} />
       </Route>
 
-      {/* Only for logged-in users (more pages are added here in later batches) */}
+      {/* Only for logged-in users. DashboardLayout wraps every page inside it. */}
       <Route element={<ProtectedRoute />}>
-        <Route path="/dashboard" element={<Dashboard />} />
+        <Route element={<DashboardLayout />}>
+          <Route path="/dashboard" element={<Dashboard />} />
+          <Route path="/applications" element={<Applications />} />
+          <Route path="/applications/new" element={<AddApplication />} />
+        </Route>
       </Route>
 
       <Route path="/" element={<Navigate to="/dashboard" replace />} />
