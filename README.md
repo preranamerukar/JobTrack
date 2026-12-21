@@ -185,5 +185,3 @@ Computer Engineering Student
 GitHub: [preranamerukar](https://github.com/preranamerukar)
 
 ---
-
-⭐ If you find this project useful, consider giving the repository a star.
