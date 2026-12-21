@@ -1,3 +1,4 @@
+import { Link } from 'react-router-dom';
 import { Eye, Pencil, Trash2 } from 'lucide-react';
 import StatusBadge from './StatusBadge';
 import { formatDate } from '../../utils/formatters';
@@ -33,25 +34,22 @@ export default function JobTable({ jobs, onDelete }) {
               </td>
               <td className="px-4 py-3">
                 <div className="flex items-center justify-end gap-1">
-                  {/* View and Edit become real links in Batch 3 */}
-                  <button
-                    type="button"
-                    disabled
-                    title="Available in the next update"
-                    aria-label={`View application at ${job.company} (coming soon)`}
-                    className={`${iconButton} cursor-not-allowed text-gray-300`}
+                  <Link
+                    to={`/applications/${job._id}`}
+                    title="View"
+                    aria-label={`View application at ${job.company}`}
+                    className={`${iconButton} text-gray-500 hover:bg-indigo-50 hover:text-indigo-600`}
                   >
                     <Eye className="h-4 w-4" />
-                  </button>
-                  <button
-                    type="button"
-                    disabled
-                    title="Available in the next update"
-                    aria-label={`Edit application at ${job.company} (coming soon)`}
-                    className={`${iconButton} cursor-not-allowed text-gray-300`}
+                  </Link>
+                  <Link
+                    to={`/applications/${job._id}/edit`}
+                    title="Edit"
+                    aria-label={`Edit application at ${job.company}`}
+                    className={`${iconButton} text-gray-500 hover:bg-indigo-50 hover:text-indigo-600`}
                   >
                     <Pencil className="h-4 w-4" />
-                  </button>
+                  </Link>
                   <button
                     type="button"
                     onClick={() => onDelete(job)}

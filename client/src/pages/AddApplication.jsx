@@ -1,23 +1,50 @@
-import { Link } from 'react-router-dom';
-import { PlusCircle } from 'lucide-react';
-import EmptyState from '../components/ui/EmptyState';
+import { useState } from 'react';
+import { useNavigate } from 'react-router-dom';
+import { createJob } from '../api/jobApi';
+import { getErrorMessage } from '../utils/formatters';
+import JobForm from '../components/jobs/JobForm';
 
-// Placeholder only. The real form is built in Batch 3 and replaces this file.
 export default function AddApplication() {
+  const navigate = useNavigate();
+
+  const [submitting, setSubmitting] = useState(false);
+  const [serverError, setServerError] = useState('');
+
+  // Called by JobForm after all of its checks pass
+  const handleSubmit = async (payload) => {
+    // Blocks a second save while one is already running
+    if (submitting) return;
+
+    setSubmitting(true);
+    setServerError('');
+
+    try {
+      const data = await createJob(payload);
+      // Go back to the list and show a one-time success message there.
+      // "submitting" stays true, so the button stays disabled until the page changes.
+      navigate('/applications', {
+        state: { success: `The application at ${data.job.company} was added.` },
+      });
+    } catch (err) {
+      setServerError(getErrorMessage(err));
+      setSubmitting(false);
+    }
+  };
+
   return (
-    <div className="rounded-xl bg-white shadow-sm ring-1 ring-gray-200">
-      <EmptyState
-        icon={PlusCircle}
-        title="Add Application is coming soon"
-        description="The form for adding a new job application will be available in the next update."
-      >
-        <Link
-          to="/applications"
-          className="inline-flex items-center rounded-lg border border-gray-300 bg-white px-4 py-2 text-sm font-medium text-gray-700 transition hover:bg-gray-50 focus:outline-none focus:ring-2 focus:ring-indigo-500"
-        >
-          Back to My Applications
-        </Link>
-      </EmptyState>
+    <div className="space-y-4">
+      <p className="text-sm text-gray-500">
+        Add a new job application to track its progress.
+      </p>
+
+      <JobForm
+        onSubmit={handleSubmit}
+        submitting={submitting}
+        serverError={serverError}
+        submitLabel="Add application"
+        omitEmptyOptional={true}
+        cancelTo="/applications"
+      />
     </div>
   );
 }

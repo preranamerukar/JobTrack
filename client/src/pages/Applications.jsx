@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { Link } from 'react-router-dom';
+import { Link, useLocation, useNavigate } from 'react-router-dom'; // useLocation, useNavigate: NEW in Batch 3
 import { ClipboardList, SearchX, PlusCircle } from 'lucide-react';
 import { getJobs, deleteJob } from '../api/jobApi';
 import { getErrorMessage } from '../utils/formatters';
@@ -14,6 +14,9 @@ import JobTable from '../components/jobs/JobTable';
 const DEBOUNCE_MS = 400;
 
 export default function Applications() {
+  const location = useLocation(); // NEW in Batch 3
+  const navigate = useNavigate(); // NEW in Batch 3
+
   // What the user has typed or selected right now
   const [search, setSearch] = useState('');
   const [status, setStatus] = useState('');
@@ -29,6 +32,17 @@ export default function Applications() {
   const [jobToDelete, setJobToDelete] = useState(null);
   const [deleting, setDeleting] = useState(false);
   const [deleteError, setDeleteError] = useState('');
+
+  // NEW in Batch 3: show a one-time success message sent by the Add or Edit page.
+  // The message arrives in the navigation state. We copy it into our own state,
+  // then clear the navigation state so a page refresh does not show it again.
+  useEffect(() => {
+    const message = location.state?.success;
+    if (message) {
+      setSuccess(message);
+      navigate(location.pathname, { replace: true, state: null });
+    }
+  }, [location.state, location.pathname, navigate]);
 
   // Wait until the user stops typing before using the search text
   useEffect(() => {

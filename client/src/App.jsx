@@ -7,6 +7,8 @@ import Register from './pages/Register';
 import Dashboard from './pages/Dashboard';
 import Applications from './pages/Applications';
 import AddApplication from './pages/AddApplication';
+import ViewApplication from './pages/ViewApplication'; // NEW in Batch 3
+import EditApplication from './pages/EditApplication'; // NEW in Batch 3
 
 export default function App() {
   return (
@@ -23,6 +25,8 @@ export default function App() {
           <Route path="/dashboard" element={<Dashboard />} />
           <Route path="/applications" element={<Applications />} />
           <Route path="/applications/new" element={<AddApplication />} />
+          <Route path="/applications/:id" element={<ViewApplication />} /> {/* NEW in Batch 3 */}
+          <Route path="/applications/:id/edit" element={<EditApplication />} /> {/* NEW in Batch 3 */}
         </Route>
       </Route>
 

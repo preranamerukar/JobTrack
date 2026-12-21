@@ -4,6 +4,8 @@ import { Menu } from 'lucide-react';
 // Page title shown for each route
 const getTitle = (pathname) => {
   if (pathname.startsWith('/applications/new')) return 'Add Application';
+  if (pathname.startsWith('/applications/') && pathname.endsWith('/edit')) return 'Edit Application'; // NEW in Batch 3
+  if (pathname.startsWith('/applications/')) return 'Application Details'; // NEW in Batch 3
   if (pathname.startsWith('/applications')) return 'My Applications';
   return 'Dashboard';
 };
