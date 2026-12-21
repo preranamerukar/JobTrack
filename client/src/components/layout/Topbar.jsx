@@ -1,13 +1,16 @@
-import { useLocation } from 'react-router-dom';
+import { useLocation, matchPath } from 'react-router-dom';
 import { Menu } from 'lucide-react';
 
-// Page title shown for each route
+// Page title shown for each route.
+// matchPath checks the URL against an exact route pattern, so unknown URLs
+// no longer fall through to "Dashboard".
 const getTitle = (pathname) => {
-  if (pathname.startsWith('/applications/new')) return 'Add Application';
-  if (pathname.startsWith('/applications/') && pathname.endsWith('/edit')) return 'Edit Application'; // NEW in Batch 3
-  if (pathname.startsWith('/applications/')) return 'Application Details'; // NEW in Batch 3
-  if (pathname.startsWith('/applications')) return 'My Applications';
-  return 'Dashboard';
+  if (matchPath('/dashboard', pathname)) return 'Dashboard';
+  if (matchPath('/applications', pathname)) return 'My Applications';
+  if (matchPath('/applications/new', pathname)) return 'Add Application';
+  if (matchPath('/applications/:id/edit', pathname)) return 'Edit Application';
+  if (matchPath('/applications/:id', pathname)) return 'Application Details';
+  return 'Page Not Found'; // NEW in Batch 4c: anything else is a 404
 };
 
 export default function Topbar({ user, onMenuClick }) {
