@@ -254,8 +254,6 @@ The following activities describe the Code0-assisted work during the initial dev
 
 These activities were independently checked by running the application, verifying the health endpoint, and testing database connectivity.
 
-*Note: These descriptions should reflect the actual Code0 interactions. Do not claim Code0 was used for later implementation tasks that were completed using other tools.*
-
 ## Security
 
 - Passwords are hashed using bcrypt.
