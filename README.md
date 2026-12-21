@@ -178,9 +178,9 @@ Dependency audits completed with zero reported vulnerabilities at the time of te
 
 ## Author
 
-**Priti Santosh Merukar**
+**Prerana Santosh Merukar**
 
-Computer Engineering Student | Java Full Stack Developer
+Computer Engineering Student 
 
 GitHub: [preranamerukar](https://github.com/preranamerukar)
 
